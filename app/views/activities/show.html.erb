@@ -1,10 +1,33 @@
 <p style="color: green"><%= notice %></p>
+<p style="color: red"><%= alert %></p>
 
 <%= render @activity %>
+
+<hr>
+
+<h2>Comments (<%= @activity.comments.count %>)</h2>
+
+<% @activity.comments.each do |comment| %>
+  <div style="border: 1px solid #ccc; padding: 8px; margin-bottom: 8px;">
+    <p><%= comment.content %></p>
+    <small><%= comment.created_at.strftime("%b %d, %Y %H:%M") %></small>
+    <%= link_to "Edit", edit_activity_comment_path(@activity, comment), style: "margin-left: 8px;" %>
+    <%= button_to "Delete", activity_comment_path(@activity, comment), method: :delete, style: "margin-left: 8px;" %>
+  </div>
+<% end %>
+
+<h3>Add a comment</h3>
+<%= render "comments/form", activity: @activity, comment: Comment.new %>
+
+<hr>
 
 <div>
   <%= link_to "Edit this activity", edit_activity_path(@activity) %> |
   <%= link_to "Back to activities", activities_path %>
+
+  <% if @activity.draft? %>
+    <%= button_to "Publish", publish_activity_path(@activity), method: :patch %>
+  <% end %>
 
   <%= button_to "Destroy this activity", @activity, method: :delete %>
 </div>

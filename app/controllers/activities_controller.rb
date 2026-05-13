@@ -1,5 +1,5 @@
 class ActivitiesController < ApplicationController
-  before_action :set_activity, only: %i[ show edit update destroy ]
+  before_action :set_activity, only: %i[ show edit update destroy publish ]
 
   # GET /activities or /activities.json
   def index
@@ -54,6 +54,17 @@ class ActivitiesController < ApplicationController
     respond_to do |format|
       format.html { redirect_to activities_path, notice: "Activity was successfully destroyed.", status: :see_other }
       format.json { head :no_content }
+    end
+  end
+
+  # PATCH /activities/1/publish
+  def publish
+    if @activity.published?
+      redirect_to @activity, notice: "Activity is already published."
+    elsif @activity.update(status: :published)
+      redirect_to @activity, notice: "Activity was successfully published."
+    else
+      redirect_to @activity, alert: @activity.errors.full_messages.to_sentence
     end
   end
 

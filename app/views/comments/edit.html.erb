@@ -1,0 +1,11 @@
+<% content_for :title, "Editing comment" %>
+
+<h1>Editing comment</h1>
+
+  <%= render "form", activity: @activity, comment: @comment %>
+
+<br>
+
+<div>
+  <%= link_to "Back to activity", @activity %>
+</div>

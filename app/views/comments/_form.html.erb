@@ -1,0 +1,10 @@
+<%= form_with(model: [ activity, comment ]) do |form| %>
+  <div>
+    <%= form.label :content, "Comment", style: "display: block" %>
+    <%= form.textarea :content, rows: 3, style: "width: 100%;" %>
+  </div>
+
+  <div style="margin-top: 8px;">
+    <%= form.submit comment.persisted? ? "Update Comment" : "Add Comment" %>
+  </div>
+<% end %>
